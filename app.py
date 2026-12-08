@@ -88,7 +88,7 @@ def api_run():
     return jsonify(run(parse(d.get("seq", "")), bool(d.get("strict"))))
 
 
-PAGE = r"""<!doctype html><html lang="en" data-theme="light"><head><meta charset="utf-8">
+PAGE = r"""<!doctype html><html lang="en" data-theme="dark"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Moore Machine Washing Simulator</title>
 <style>
 *{box-sizing:border-box}
@@ -290,6 +290,7 @@ const setTh=d=>{document.documentElement.dataset.theme=d?'dark':'light';document
 document.querySelectorAll('.thb').forEach(b=>b.onclick=()=>setTh(document.documentElement.dataset.theme!='dark'));
 for(let i=0;i<16;i++){const b=document.createElement('i'),z=8+Math.random()*26;b.className='bb';b.style.cssText=`left:${Math.random()*100}%;width:${z}px;height:${z}px;animation-duration:${9+Math.random()*10}s;animation-delay:${-Math.random()*14}s`;$('#cover').append(b)}
 $('#power').onclick=()=>{const c=$('#cover'),d=$('#drum'),r=d.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2,f=Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y));d.style.setProperty('--zs',(f/(r.width/3)*1.08).toFixed(1));c.classList.add('go');setTimeout(()=>{$('#app').hidden=false;window.scrollTo(0,0)},1300);setTimeout(()=>c.classList.add('out'),1450);setTimeout(()=>{c.hidden=true},2050)};
+setTh(true);
 reset();
 </script></body></html>"""
 
